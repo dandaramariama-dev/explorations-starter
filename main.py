@@ -11,61 +11,12 @@ screen = pygame.display.set_mode((WIDTH,HEIGHT)) #creates the window
 raio = 3 #radius of the circle
 background_color = (195,235,242) #light blue background
 
-def show_instructions():
-    black = (0,0,0)
-    pygame.font.init()
 
-    font = pygame.font.Font('freesansbold.ttf',15)
-    
-    text = font.render("Click on the circle for the State on screen.\nYou have three chances to get it right.\nGood luck!", True, black, background_color)
-    text_rectangle = text.get_rect()
-    text_rectangle.center = (160, HEIGHT - 200)
-    screen.blit(text,text_rectangle)
+def choose_state(lista):
 
-    pygame.display.flip()
-    pygame.font.quit()
-    pass
-
-def set_background():
-    '''
-    Sets the background window, color and draws the circles on the right spot
-    Shows intructions
-    '''
-    
-    #steps
-    # set background
-    pygame.init()
-   
-    circle_color = (255,255,255) #white circles
-    outline_color = (0,0,0) #black outline
-    
-    pygame.display.set_caption('Guess the State!')#gives the window a name
-    screen.fill(background_color)#changes the color to white
-
-    #map
-    #load the image    
-    bg_image = pygame.image.load('mapa_brasil.png')
-    #blit - draws the image
-    screen.blit(bg_image,(0,0))
-
-    #draw the circles
-    for item in states_coordinates:
-        pygame.draw.circle(screen,circle_color,states_coordinates[item],raio)
-        #how to give the circle a black outline?
-        pygame.draw.circle(screen,outline_color,states_coordinates[item],raio+1, 1)   
-
-
-    # instructions ---- can be done later, after the game works
-    show_instructions()
-
-    pygame.display.flip() #this shows the work on screen
-
-
-def choose_state():
-
-    state = random.choice(list_of_states)
+    state = random.choice(lista)
     print(state)
-    list_of_states.remove(state)
+    lista.remove(state)
     return state
     
     
@@ -143,17 +94,31 @@ def fill_circle(points, dict, word):
     else:
         pygame.draw.circle(screen,red,dict[word],raio)
 
-def show_results():
-    pass
+def show_results(percentage): #NOT DONE YET!!!
+    black = (0,0,0)
+    yellow = (255,219,88)
+    pygame.font.init()
+
+    font = pygame.font.Font('freesansbold.ttf',50)
+    
+    text = font.render(f"Results: \n\n {percentage:.2f}%", True, black, yellow)
+    text_rectangle = text.get_rect()
+    text_rectangle.center = (WIDTH - 200, HEIGHT - 200)
+    screen.blit(text,text_rectangle)
+
+    pygame.display.flip()
+    pygame.font.quit()
+    
 
 def main():
     #steps
     # set background
-    set_background()
+    background.set_background()
     #"Click on _______" - name of a random state
     text_color = (0,0,0)
     back_text_color = (200,200,200)
-    
+
+    #this following part can be inside of a function
     pygame.font.init()
 
     font = pygame.font.Font('freesansbold.ttf',24)
@@ -183,7 +148,7 @@ def main():
             guess = False   
             
             if list_of_states != []:    
-                state_to_guess = choose_state()
+                state_to_guess = choose_state(list_of_states)
                 display_state(state_to_guess)
                 while not guess and points_turn > 0:
                     guess = check_click(state_to_guess)
@@ -198,7 +163,8 @@ def main():
                         points_turn -= 1
                         fill_circle(points_turn,states_coordinates,state_to_guess)
                         continue
-        final_percentage = (score/78)*100                
+        final_percentage = (score/78)*100 
+        show_results(final_percentage)               
         
     
 
