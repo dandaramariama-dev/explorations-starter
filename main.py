@@ -5,7 +5,7 @@ import background
 WIDTH = 700
 HEIGHT = 700
 
-states_coordinates = {'Amazonas': (116, 107),'Pará':(228, 109), 'Acre':(38,148),'Amapá':(242,42),'Roraima': (138,41), 'Rondônia': (122,166),'Mato Grosso': (202,196), 'Mato Grosso do Sul':(205,273), 'Goiás': (258,232), 'Tocantins': (271,170), 'Minas gerais': (317,246), 'Distrito federal':(280,226),'Bahia':(350,190),'Sergipe':(386,172),'Alagoas':(397,162),'Ceará':(365,113),'Piauí':(335,135),'Maranhão':(302,109),'Paraíba':(402,134),'Pernambuco':(403,147),'Rio Grande do Norte':(398,118),'Espírito Santo':(355,264),'Rio de Janeiro':(340,291),'São Paulo':(259,294),'Paraná':(244,314), 'Santa catarina': (256,348), 'Rio grande do sul': (233,379)}
+states_coordinates = {'Amazonas': (116, 107),'Pará':(228, 109), 'Acre':(38,148),'Amapá':(242,42),'Roraima': (138,41), 'Rondônia': (122,166),'Mato Grosso': (202,196), 'Mato Grosso do Sul':(205,273), 'Goiás': (258,232), 'Tocantins': (271,170), 'Minas Gerais': (317,246), 'Distrito Federal':(280,226),'Bahia':(350,190),'Sergipe':(386,172),'Alagoas':(397,162),'Ceará':(365,113),'Piauí':(335,135),'Maranhão':(302,109),'Paraíba':(402,134),'Pernambuco':(403,147),'Rio Grande do Norte':(398,118),'Espírito Santo':(355,264),'Rio de Janeiro':(340,291),'São Paulo':(259,294),'Paraná':(244,314), 'Santa Catarina': (256,348), 'Rio Grande do Sul': (233,379)}
 list_of_states = list(states_coordinates.keys())
 screen = pygame.display.set_mode((WIDTH,HEIGHT)) #creates the window
 raio = 3 #radius of the circle
