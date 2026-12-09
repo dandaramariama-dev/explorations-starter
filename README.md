@@ -4,7 +4,8 @@
 - set\_background() \- this is the first function to be called inside main and it displays the map and the clickable circles and the start button. Currently, it only displays the map and the circles.
 
 	*Game loop \- one turn: \- the game ends after 26 turns.*
-
+  
+- choose\_state() \-
 - display\_state() \- this function will choose the state at random and display the name (and maybe the flag if I have time) of the state that the player has to guess  
 - check\_click() \- checks if the user’s click is inside the circle of the right state. compares the coordinates of the click with the coordinates of the circle.  
 - update\_score() \- updates the score based on which try the player got the answer right.  
@@ -16,8 +17,9 @@ The ending condition is:
 
 - The user has gone through all of the States, whether they got it right or used all of their tries.
 
-	After the game ends, the score will be displayed in the form of percentage.  
+	After the game ends, the score will be displayed in the form of percentage.
+ 
 **Data:**
-
-- List of States: The list will be created at the beginning of the program and the information will be used to display the States for the player to guess using the random module.  
+- State Coordinates - Dictionary with the names of the states aand their coordinates. Will be used to draw the clickable circles, and check the click.
+- List of States: Created using the keys of the Stats Coordinates, will be used to choose the random state for the user to guess. 
 - Score: will be created as a variable and updated every time the user guesses right. At the end, the points will be converted into a percentage value and displayed on the screen.  
