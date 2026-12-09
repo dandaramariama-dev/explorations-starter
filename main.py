@@ -2,6 +2,7 @@ import pygame
 import random
 import background
 
+#maybe add a timer and a start button, and a buttoon that allows them to play again without having to close the window and open again
 WIDTH = 700
 HEIGHT = 700
 
@@ -63,7 +64,7 @@ def check_click(state):
             print(mouse) #this is just for debugging rn
 
             #Now, it compares to the coordinates - WHY DO SOME STATES NOT WORK?
-            if (states_coordinates[state][0]) - (raio) <= mouse[0] <= (states_coordinates[state][0]) + (raio) and (states_coordinates[state][1]) - (raio) <= mouse[1] <= (states_coordinates[state][0]) + (raio):
+            if (states_coordinates[state][0]) - (raio) <= mouse[0] <= (states_coordinates[state][0]) + (raio) and (states_coordinates[state][1]) - (raio) <= mouse[1] <= (states_coordinates[state][1]) + (raio):
                 print('this logic works')
                 return True
             else:
@@ -163,7 +164,7 @@ def main():
                         points_turn -= 1
                         fill_circle(points_turn,states_coordinates,state_to_guess)
                         continue
-        final_percentage = (score/78)*100 
+        final_percentage = (score/81)*100 #out of 27*3
         show_results(final_percentage)               
         
     
